@@ -1,0 +1,20 @@
+# config/project_config.py
+
+PROJECT_CONFIG = {
+    "project_name": "eshop",
+    "catalog_prefix": "eshop",
+    "schemas": ["bronze", "silver", "gold"],
+    "volumes": ["raw_landing"],
+    "source_tables": ["orders", "lineitem", "customer", "part", "supplier", "nation", "region"]
+}
+
+def get_env_config(env: str ="dev") -> dict:
+    """Returns adaptive catalog and schema paths for target environment."""
+    catalog = f"{PROJECT_CONFIG['catalog_prefix']}_{env}"
+    return {
+        "catalog": catalog,
+        "bronze" : f"{catalog}.bronze",
+        "silver" : f"{catalog}.silver",
+        "gold" : f"{catalog}.gold",
+        "landing_volume" : f"/Volumes/{catalog}/bronze/raw_landing"
+    }
