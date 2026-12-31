@@ -1,7 +1,4 @@
 """Single source of truth for the silver tables: column names, types and keys.
-
-Each column is (name after strip_prefix, silver name, type).
-Used by 02a_create_silver_tables (DDL) and 02_transform_silver (rename + load).
 """
 
 SILVER_TABLES = {
@@ -86,6 +83,17 @@ SILVER_TABLES = {
             ("_ingest_timestamp", "_ingest_timestamp", "TIMESTAMP"),
         ],
     },
+    "part_suppliers": {
+        "primary_key": ["part_key", "supplier_key"],
+        "columns": [
+            ("partkey",           "part_key",           "BIGINT"),
+            ("suppkey",           "supplier_key",       "BIGINT"),
+            ("availqty",          "available_quantity", "INT"),
+            ("supplycost",        "supply_cost",        "DECIMAL(18,2)"),
+            ("comment",           "part_supplier_comment", "STRING"),
+            ("_ingest_timestamp", "_ingest_timestamp",  "TIMESTAMP"),
+        ],
+    }
 }
 
 
