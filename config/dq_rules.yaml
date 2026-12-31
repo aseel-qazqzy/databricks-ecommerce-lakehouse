@@ -1,0 +1,29 @@
+silver:
+  orders:
+    NON_NULL_ORDER_KEY: "orderkey IS NOT NULL"
+    NON_NULL_CUST_KEY: "custkey IS NOT NULL"
+    POSITIVE_TOTAL_PRICE: "totalprice > 0"
+    VALID_ORDER_STATUS: "orderstatus IN ('Fulfilled', 'Open', 'Pending')"
+  lineitem:
+    NON_NULL_ORDER_KEY: "orderkey IS NOT NULL"
+    POSITIVE_QUANTITY: "quantity > 0"
+    VALID_DISCOUNT: "discount BETWEEN 0 AND 1"
+  customer:
+    NON_NULL_CUST_KEY: "custkey IS NOT NULL"
+    KNOWN_NAME: "name IS NOT NULL"
+  supplier:
+    NON_NULL_SUPP_KEY: "suppkey IS NOT NULL"
+    KNOWN_NAME: "name IS NOT NULL"
+  part:
+    NON_NULL_PART_KEY: "partkey IS NOT NULL"
+    VALID_SIZE: "size > 0"
+    VALID_RETAIL_PRICE: "retailprice > 0"
+
+
+gold:
+  fact_sales:
+    NON_NULL_CUSTOMER_FK: "customer_key IS NOT NULL"
+    NON_NULL_PART_FK: "part_key IS NOT NULL"
+    NON_NEGATIVE_REVENUE: "net_revenue >= 0"
+  fact_inventory:
+    NON_NEGATIVE_STOCK: "available_qty >= 0"

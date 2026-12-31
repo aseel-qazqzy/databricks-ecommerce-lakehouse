@@ -3,7 +3,7 @@
 PROJECT_CONFIG = {
     "project_name": "eshop",
     "catalog_prefix": "eshop",
-    "schemas": ["bronze", "silver", "gold"],
+    "schemas": ["bronze", "silver", "gold", "quarantine"],
     "volumes": ["raw_landing"],
     "source_tables": ["orders", "lineitem", "customer", "part", "supplier", "nation", "region"]
 }
@@ -16,5 +16,6 @@ def get_env_config(env: str ="dev") -> dict:
         "bronze" : f"{catalog}.bronze",
         "silver" : f"{catalog}.silver",
         "gold" : f"{catalog}.gold",
+        "quarantine": f"{catalog}.quarantine",
         "landing_volume" : f"/Volumes/{catalog}/bronze/raw_landing"
     }

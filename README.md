@@ -1,6 +1,5 @@
 # databricks-ecommerce-lakehouse
 
-![](diagram.svg)
 
 
 
