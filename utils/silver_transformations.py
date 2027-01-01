@@ -57,12 +57,15 @@ def handle_nulls(df: DataFrame, null_strategy: Optional[Dict]=None) -> DataFrame
     return df
 
     
-def standardize_values(df: DataFrame, column_mappings):
+def standardize_values(df: DataFrame, column_mappings) -> None:
     """Normalize values (e.g. casing, trimming, units) using the given column mappings."""
     pass
 
 def strip_prefix(df: DataFrame, prefix: str) -> DataFrame:
     """Remove the given prefix from the beginning of each value in the specified columns."""
+    if not prefix:
+        raise ValueError("Prefix cannot be empty.")
+    
     columns = df.columns
     for col_name in columns:
         if col_name.startswith(prefix):
@@ -71,7 +74,6 @@ def strip_prefix(df: DataFrame, prefix: str) -> DataFrame:
     return df
 
 def join_datasets(left_df: DataFrame, right_df: DataFrame, on: List[str], how: str="inner") -> DataFrame:
-    """Join two DataFrames on the given key(s) with the specified join type."""
     return left_df.join(right_df, on=on, how=how)
 
 
